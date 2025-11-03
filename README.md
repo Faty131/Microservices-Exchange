@@ -1,144 +1,83 @@
-<h1 align="center" > E-Commerce Microservices</h1>
+
+<h1 align="center">E-Commerce Microservices</h1>
 
 <p align="center">
-  <strong>Two Spring Boot microservices for an e-commerce system with automatic currency conversion using ExchangeRate-API</strong>
+  <strong>Deux microservices Spring Boot pour un système e-commerce avec conversion automatique des devises grâce à l’API ExchangeRate</strong>
 </p>
 
-
 <p align="center">
-  <strong>Developed by: Boutaina Er-ragragy</strong>
+  <strong>Développé par : Fatima Ezzahra Bachri </strong>
 </p>
 
 ---
 
-##  Project Description
+## 🧾 Description du projet
 
-This project implements two Spring Boot microservices that manage products and purchases with real-time currency conversion across 161 currencies using ExchangeRate-API.
+Ce projet met en œuvre **deux microservices Spring Boot** destinés à la gestion d’un système e-commerce.
+Ils permettent de gérer les **produits** et les **achats**, tout en intégrant une **conversion de devises en temps réel** prenant en charge plus de **160 monnaies**, via **ExchangeRate-API**.
 
-##  Project Structure
+---
 
+## 🏗️ Structure du projet
+
+```
 Microservices-ECommerce
-
-├── msProductB/ # Product Management Microservice
-
-├── msAchatB/ # Purchase Management Microservice
-
-├── screenshots/ # All test documentation
-
-└── README.md # Project documentation
+├── msProductB/        # Microservice de gestion des produits
+├── msAchatB/          # Microservice de gestion des achats
+└── README.md           # Documentation du projet
+```
 
 
 ---
 
-##  Database Management
+## 🛍️ Microservice Produit (msProductB)
 
-<p align="center">
-  <img src="screenshots/database/Product Database.png" alt="Product Database" width="600"><br>
-  <em>Figure 1: Product Database in phpMyAdmin</em>
-</p>
+### 🔗 Endpoints API
 
-<p align="center">
-  <img src="screenshots/database/Purchase Database.png" alt="Purchase Database" width="600"><br>
-  <em>Figure 2: Purchase Database Structure</em>
-</p>
+* `GET /api/product/{id}` — Récupérer un produit par ID
+* `POST /api/product/add` — Ajouter un nouveau produit
+* `PUT /api/product/update/{id}` — Mettre à jour un produit
+* `DELETE /api/product/delete/{id}` — Supprimer un produit
+* `GET /api/product/all` — Obtenir la liste de tous les produits
 
-<p align="center">
-  <img src="screenshots/database/Purchase Product Database.png" alt="Purchase Database" width="600"><br>
-  <em>Figure 3: Purchase Product Database Structure</em>
-</p>
 
 ---
 
-##  Product Microservice (msProductB)
+## 💳 Microservice Achat (msAchatB)
 
-### API Endpoints
-- `GET /api/product/{id}` - Get product by ID
-- `POST /api/product/add` - Create new product
-- `PUT /api/product/update/{id}` - Update product
-- `DELETE /api/product/delete/{id}` - Delete product
-- `GET /api/product/all` - Get all products 
-### Test Results
+### 🔗 Endpoints API
 
-<p align="center">
-  <img src="screenshots/product/post1.png" alt="Create Product" width="600"><br>
-  <em>Figure 4: Create Product (POST)</em>
-</p>
+* `POST /api/achat` — Créer un achat avec conversion automatique de la devise
+* `GET /api/achat/{id}` — Obtenir les détails d’un achat
+* `PUT /api/achat/{id}` — Mettre à jour un achat
+* `DELETE /api/achat/{id}` — Supprimer un achat
+* `GET /api/achat/all` — Récupérer la liste complète des achats
 
-<p align="center">
-  <img src="screenshots/product/post.png" alt="Create Product" width="600"><br>
-  <em>Figure 5: Create Product D (POST)</em>
-</p>
-<p align="center">
-  <img src="screenshots/product/get1.png" alt="Get Product" width="600"><br>
-  <em>Figure 6: Get Product by ID (GET)</em>
-</p>
-
-
-<p align="center">
-  <img src="screenshots/product/put.png" alt="Update Product" width="600"><br>
-  <em>Figure 7: Update Product  (PUT)</em>
-</p>
-
-<p align="center">
-  <img src="screenshots/product/delete.png" alt="Delete Product" width="600"><br>
-  <em>Figure 8: Delete Product (DELETE)</em>
-</p>
-
-<p align="center">
-  <img src="screenshots/product/get.png" alt="Get Product" width="600"><br>
-  <em>Figure 9: Get Product by ID 4 (GET)</em>
-</p>
-
-<p align="center">
-  <img src="screenshots/product/getAll.png" alt="Get Product" width="600"><br>
-  <em>Figure 10: Get All Products (GET)</em>
-</p>
 
 ---
 
-##  Purchase Microservice (msAchatB)
+## 🚀 Démarrage rapide
 
-### API Endpoints
-- `POST /api/achat` - Create purchase with currency conversion
-- `GET /api/achat/{id}` - Get purchase details
-- `PUT /api/achat/{id}` - Update purchase
-- `DELETE /api/achat/{id}` - Delete purchase
-- `GET /api/achat/all` - Get all purchase
+### ⚙️ Prérequis
 
-### Test Results
+* **Java 17**
+* **Maven 3.6+**
+* **XAMPP / MySQL**
+* **Clé API ExchangeRate**
 
-<p align="center">
-  <img src="screenshots/purchase/post.png" alt="Create Purchase USD" width="600"><br>
-  <em>Figure 11: Create Purchase with USD Conversion</em>
-</p>
+### ▶️ Exécution du projet
 
-<p align="center">
-  <img src="screenshots/purchase/get.png" alt="Delete Purchase" width="600"><br>
-  <em>Figure 12: Get Purchase</em>
-</p>
+1. Cloner le dépôt :
 
-<p align="center">
-  <img src="screenshots/purchase/put.png" alt="Update Purchase AED" width="600"><br>
-  <em>Figure 13: Update Purchase with AED Conversion</em>
-</p>
+   ```bash
+   git clone https://github.com/Faty131/Microservices-Exchange.git
+   ```
+2. Configurer la base de données MySQL pour les deux microservices.
+3. Ajouter la clé **ExchangeRate-API** dans le fichier `application.properties`.
+4. Lancer les microservices avec Maven :
 
-<p align="center">
-  <img src="screenshots/purchase/delete.png" alt="Delete Purchase" width="600"><br>
-  <em>Figure 14: Delete Purchase</em>
-</p>
-
-<p align="center">
-  <img src="screenshots/purchase/getall.png" alt="Delete Purchase" width="600"><br>
-  <em>Figure 15: Get all purchase</em>
-</p>
-
----
-
-##  Quick Start
-
-### Prerequisites
-- Java 17
-- Maven 3.6+
-- XAMPP (MySQL)
-- ExchangeRate-API key
+   ```bash
+   mvn spring-boot:run
+   ```
+5. Tester les endpoints via **Postman** ou **Swagger UI**.
 
